@@ -10,14 +10,14 @@ public class StatusHudAddonExampleSystem : ModSystem
 {
     public const string Domain = "statushudexamplemod";
 
-    // Required. You'll need this to send some data over to Status Hud. Keep it unique.
+    // Required. You'll need this to send some data over to Status HUD. Keep it unique.
     private const string EventId = $"{Domain}-example";
 
     private readonly string[]
         ElementOptionArray =
             ["0base", "1base"]; // Optional. You only need this if you want to set options for your element.
 
-    private readonly TreeAttribute tree = new(); // Required. You'll need this to send some data over to Status Hud.
+    private readonly TreeAttribute tree = new(); // Required. You'll need this to send some data over to Status HUD.
 
     private ICoreClientAPI capi = null!;
 
@@ -28,17 +28,17 @@ public class StatusHudAddonExampleSystem : ModSystem
         return side == EnumAppSide.Client;
     }
 
-    // Status Hud only works on client side
+    // Status HUD only works on client side
     public override void StartClientSide(ICoreClientAPI api)
     {
-        api.Logger.Notification("Starting Status Hud Example Mod");
+        api.Logger.Notification("Starting Status HUD Example Mod");
         capi = api;
 
-        // This is the entry point to talk to Status Hud. If Status Hud doesn't exist, the rest of the code will safely skip over this.
-        // Make sure whatever code you place in here is sent to Status Hud *before* the player joins the world (before or during the IsPlayerReady Event).
+        // This is the entry point to talk to Status HUD. If Status HUD doesn't exist, the rest of the code will safely skip over this.
+        // Make sure whatever code you place in here is sent to Status HUD *before* the player joins the world (before or during the IsPlayerReady Event).
         if (api.ModLoader.IsModEnabled("statushudcont"))
         {
-            api.Logger.Notification("Found Status Hud!");
+            api.Logger.Notification("Found Status HUD!");
             SetupStatusHudElement(api);
         }
     }
@@ -62,10 +62,13 @@ public class StatusHudAddonExampleSystem : ModSystem
         Vec4f color = new(0.85f, 0.44f, 0.15f, 1);
         tree["color"] = new FloatArrayAttribute([color.R, color.G, color.B, color.A]);
 
-        // Required. This is the function that actually adds your element to Status Hud. It required the following arguments:
+        // Required. This is the function that actually adds your element to Status HUD. It required the following arguments:
         // - modDomain: Your mod's domain. Used to help keep your elements unique from other mods.
         // - elementName: The internal name of your element. Don't add '.' to the name else things will break.
         // - eventName: This is the ID of the event you've set up to send data to your element once it has been created.
+        // Optionally, you can also specify the following:
+        // - optionArray: Specify the selection options for the element. Make sure there is 2 or more items in the array.
+        // - optionIndex: What index should be specified by default in the array. Defaults as index 0.
         system.AddElement(Domain, elementName, EventId, ElementOptionArray);
 
         // Optional. If you are wanting different options in your element, this is what you'll need to get the selected value.
@@ -76,9 +79,9 @@ public class StatusHudAddonExampleSystem : ModSystem
         slowListenerId = capi.Event.RegisterGameTickListener(EverySecond, 1000);
     }
 
-    // Instead of Status Hud using its own Tick() function, you'll have to calculations within your mod, and send it to Status Hud.
+    // Instead of Status HUD using its own Tick() function, you'll have to calculations within your mod, and send it to Status HUD.
     // Status HUD runs its Tick() function every second (100 milliseconds for some elements), which is seen below.
-    // However, you can do your push event anywhere in your code, even if Status Hud isn't loaded.
+    // However, you can do your push event anywhere in your code, even if Status HUD isn't loaded.
     private void EverySecond(float dt)
     {
         int slotNum = capi.World.Player.InventoryManager.ActiveHotbarSlotNumber;
@@ -90,7 +93,7 @@ public class StatusHudAddonExampleSystem : ModSystem
         capi.Event.PushEvent(EventId, tree);
     }
 
-    // This is used to handle any data Status Hud sends back to you.
+    // This is used to handle any data Status HUD sends back to you.
     private void HandleListener(string eventName, ref EnumHandling handling, IAttribute data)
     {
         capi.Logger.VerboseDebug($"[{Domain}] got event from {eventName}");
