@@ -1,3 +1,4 @@
+using ProperVersion;
 using StatusHud;
 using Vintagestory.API.Client;
 using Vintagestory.API.Common;
@@ -38,9 +39,18 @@ public class StatusHudAddonExampleSystem : ModSystem
         // Make sure whatever code you place in here is sent to Status HUD *before* the player joins the world (before or during the IsPlayerReady Event).
         if (api.ModLoader.IsModEnabled("statushudcont"))
         {
-            api.Logger.Notification("Found Status HUD!");
-            SetupStatusHudElement(api);
+            // If the player has a version of Status HUD older than 5.0.0, the game will crash.
+            SemVer statusHudVer = SemVer.Parse(api.ModLoader.GetMod("statushudcont").Info.Version);
+            SemVer minVer = new(5, 0, 0);
+
+            if (statusHudVer >= minVer)
+            {
+                api.Logger.Notification("Found Compatible Status HUD Version!");
+                SetupStatusHudElement(api);
+            }
         }
+
+        api.Logger.Notification("Started Status HUD Example Mod");
     }
 
     private void SetupStatusHudElement(ICoreClientAPI capi)
