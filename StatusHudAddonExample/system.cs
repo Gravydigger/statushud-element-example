@@ -9,7 +9,7 @@ namespace StatusHudAddonExample;
 
 public class StatusHudAddonExampleSystem : ModSystem
 {
-    public const string Domain = "statushudexamplemod";
+    public const string Domain = "statushudaddonexample";
 
     // Required. You'll need this to send some data over to Status HUD. Keep it unique.
     private const string EventId = $"{Domain}-example";
@@ -32,7 +32,7 @@ public class StatusHudAddonExampleSystem : ModSystem
     // Status HUD only works on client side
     public override void StartClientSide(ICoreClientAPI api)
     {
-        api.Logger.Notification("Starting Status HUD Example Mod");
+        api.Logger.Notification("Starting Status HUD Addon Example");
         capi = api;
 
         // This is the entry point to talk to Status HUD. If Status HUD doesn't exist, the rest of the code will safely skip over this.
@@ -41,16 +41,20 @@ public class StatusHudAddonExampleSystem : ModSystem
         {
             // If the player has a version of Status HUD older than 5.0.0, the game will crash.
             SemVer statusHudVer = SemVer.Parse(api.ModLoader.GetMod("statushudcont").Info.Version);
-            SemVer minVer = new(5, 0, 0);
+            SemVer minVer = new(5, 0, 0, "rc.1");
 
             if (statusHudVer >= minVer)
             {
                 api.Logger.Notification("Found Compatible Status HUD Version!");
                 SetupStatusHudElement(api);
             }
+            else
+            {
+                api.Logger.Warning($"Got Status HUD Version {statusHudVer}, expected at least {minVer}");
+            }
         }
 
-        api.Logger.Notification("Started Status HUD Example Mod");
+        api.Logger.Notification("Started Status HUD Addon Example");
     }
 
     private void SetupStatusHudElement(ICoreClientAPI capi)

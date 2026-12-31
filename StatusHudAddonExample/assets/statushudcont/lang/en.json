@@ -1,8 +1,8 @@
 {
-  "statushudexamplemod.example-name": "Example",
-  "statushudexamplemod.example-desc": "An example element to show a proof of concept",
-  "statushudexamplemod.example-opt-text": "Base",
-  "statushudexamplemod.example-opt-tooltip": "Pick if the text should be zero based or one based.",
-  "statushudexamplemod.example-opt-1": "Zero Based",
-  "statushudexamplemod.example-opt-2": "One Based"
+  "statushudaddonexample.example-name": "Example",
+  "statushudaddonexample.example-desc": "An example element to show a proof of concept",
+  "statushudaddonexample.example-opt-text": "Base",
+  "statushudaddonexample.example-opt-tooltip": "Pick if the text should be zero based or one based.",
+  "statushudaddonexample.example-opt-1": "Zero Based",
+  "statushudaddonexample.example-opt-2": "One Based"
 }
